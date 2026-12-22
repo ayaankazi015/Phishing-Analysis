@@ -1,6 +1,6 @@
 # PHISH-001 · GitHub verification email
 
-[One-page report (PDF)](PHISH-001.pdf) · [Authentication screenshot](authentication.png) · [Case index](../)
+[One-page report (PDF)](PHISH-001.pdf) · [Case index](../)
 
 **Finding — likely authentic GitHub notification.** The receiving server recorded an aligned pass for both SPF and DKIM. The headers leave one important question open. Did the recipient initiate the request?
 
@@ -19,7 +19,13 @@
 
 ## Evidence and interpretation
 
-![Gmail header excerpt showing SPF, DKIM and DMARC results](authentication.png)
+Selected fields transcribed from the Gmail authentication results
+
+```text
+SPF    pass    smtp.mailfrom=noreply@github.com    client-ip=40.78.162.197
+DKIM   pass    header.i=@github.com    header.s=pf2026
+DMARC  pass    p=QUARANTINE    dis=NONE
+```
 
 1. **SPF passed.** Google recorded the sending IP as authorized for the envelope sender domain `github.com`. That domain matches the visible From domain.
 2. **DKIM passed.** Google reported a valid signature with identity `@github.com` and selector `pf2026`. The case notes record the signing domain as `github.com`.
